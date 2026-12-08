@@ -22,13 +22,13 @@ const SLIDES: SlideItem[] = [
     tag: 'COVER · HOOK',
     sourceRef: '본문 p.58–62',
     noteTitle: '표지 — 요약 대신 ‘행동의 역설’로 스크롤 멈추기',
-    rationale: '독자는 ‘보고서 요약’엔 반응하지 않습니다. ‘코스피 8,400 폭등’이라는 구체적 맥락과 ‘73%가 몰래 한 행동’이라는 정보 격차(Curiosity Gap)가 손가락을 멈춥니다.',
+    rationale: '독자는 ‘보고서 요약’엔 반응하지 않습니다. ‘코스피 8,400 폭등’이라는 시대적 맥락과 ‘73%가 몰래 한 행동’이라는 정보 격차가 손가락을 멈춥니다.',
     aiBad: '🔥 2026 한국 부자 보고서 완벽 요약! 부자들의 놀라운 비밀 5가지 지금 공개합니다 🚀✨',
     proGood: '이모지·감탄사를 빼고, 묵직한 타이포그래피와 숫자 하나로 매거진 커버처럼 연출합니다.',
     render: (handle) => (
       <>
         <div className="flex items-center justify-between text-xs ig-muted">
-          <span className="font-mono tracking-widest uppercase">WEALTH BRIEF · 01</span>
+          <span className="font-mono tracking-widest uppercase">THE 1% BRIEF · 01</span>
           <span>2026.12</span>
         </div>
         <div className="space-y-4 my-auto py-3">
@@ -47,7 +47,7 @@ const SLIDES: SlideItem[] = [
           </p>
         </div>
         <div className="pt-3.5 border-t ig-border flex items-center justify-between text-xs ig-muted">
-          <span className="font-mono">{handle || '@wealth.archive'}</span>
+          <span className="font-mono">{handle || '@the1percent.kr'}</span>
           <span className="font-semibold ig-accent">밀어서 읽기 →</span>
         </div>
       </>
@@ -101,7 +101,7 @@ const SLIDES: SlideItem[] = [
         </div>
         <div className="pt-3 border-t ig-border flex justify-between text-xs ig-muted">
           <span>300억+ 리그는 닫힌 채 189조 불어났다.</span>
-          <span className="font-mono">{handle || '@wealth.archive'}</span>
+          <span className="font-mono">{handle || '@the1percent.kr'}</span>
         </div>
       </>
     ),
@@ -150,7 +150,7 @@ const SLIDES: SlideItem[] = [
         </div>
         <div className="pt-3 border-t ig-border flex justify-between text-xs ig-muted">
           <span>전체 부자 67.8%가 스스로 부자를 부정.</span>
-          <span className="font-mono">{handle || '@wealth.archive'}</span>
+          <span className="font-mono">{handle || '@the1percent.kr'}</span>
         </div>
       </>
     ),
@@ -211,7 +211,7 @@ const SLIDES: SlideItem[] = [
         </div>
         <div className="pt-3 border-t ig-border flex justify-between text-xs ig-muted">
           <span>증식 엔진이 부동산에서 금융으로 이동 중.</span>
-          <span className="font-mono">{handle || '@wealth.archive'}</span>
+          <span className="font-mono">{handle || '@the1percent.kr'}</span>
         </div>
       </>
     ),
@@ -221,7 +221,7 @@ const SLIDES: SlideItem[] = [
     tag: 'SHIFT 02 · MONEY MOVE',
     sourceRef: '본문 p.52, 55–56',
     noteTitle: '5번 장 — 통념을 뒤집는 팩트체크',
-    rationale: '‘집 팔아서 주식 샀다’는 대중의 착각을 8.4% vs 52.9%로 깔끔하게 깨줍니다. 통념을 교정하는 카드는 계정의 전문성을 급상승시킵니다.',
+    rationale: '‘집 팔아서 주식 샀다’는 대중의 착각을 8.4% vs 52.9%로 깔끔하게 깨줍니다.',
     aiBad: '부자들의 은행업권 비중은 감소하고 증권업권 비중은 증가했습니다.',
     proGood: '‘집 팔아 샀다? 틀렸다’라는 단호한 반전 문장으로 집중력을 다시 끌어올립니다.',
     render: (handle) => (
@@ -268,7 +268,7 @@ const SLIDES: SlideItem[] = [
         </div>
         <div className="pt-3 border-t ig-border flex justify-between text-xs ig-muted">
           <span>주식 매수 68.5% vs 부동산 관망 58.3%.</span>
-          <span className="font-mono">{handle || '@wealth.archive'}</span>
+          <span className="font-mono">{handle || '@the1percent.kr'}</span>
         </div>
       </>
     ),
@@ -320,7 +320,7 @@ const SLIDES: SlideItem[] = [
         </div>
         <div className="pt-3 border-t ig-border flex justify-between text-xs ig-muted">
           <span>선제 진입 90.1% vs 추격 매수 9.9%.</span>
-          <span className="font-mono">{handle || '@wealth.archive'}</span>
+          <span className="font-mono">{handle || '@the1percent.kr'}</span>
         </div>
       </>
     ),
@@ -330,7 +330,7 @@ const SLIDES: SlideItem[] = [
     tag: 'CLIMAX 02 · EXIT',
     sourceRef: '본문 p.54, 61–62',
     noteTitle: '7번 장 — 표지 떡밥 완벽 회수: 72.7% 현금 파킹',
-    rationale: '1번 표지의 ‘73%가 몰래 한 행동’이 여기서 해소됩니다. 2분기 +68% 불기둥 속 차익 실현 → 72.7% 현금 대기 → 직후 7월 -22% 급락이라는 영화적 타임라인입니다.',
+    rationale: '2분기 +68% 불기둥 속 차익 실현 → 72.7% 현금 대기 → 직후 7월 -22% 급락이라는 영화적 타임라인입니다.',
     aiBad: '2분기에는 차익 실현이 늘었고 주식 회수 자금 중 72.7%는 현금으로 보유했습니다.',
     proGood: '폭등(+68%)과 직후 폭락(-22.2%) 사이에 부자들의 현금화(72.7%)를 배치해 전율을 만듭니다.',
     render: (handle) => (
@@ -370,7 +370,7 @@ const SLIDES: SlideItem[] = [
         </div>
         <div className="pt-3 border-t ig-border flex justify-between text-xs ig-muted">
           <span>고점 경계는 광기 속에서 이미 시작됐다.</span>
-          <span className="font-mono">{handle || '@wealth.archive'}</span>
+          <span className="font-mono">{handle || '@the1percent.kr'}</span>
         </div>
       </>
     ),
@@ -425,7 +425,7 @@ const SLIDES: SlideItem[] = [
         </div>
         <div className="pt-3 border-t ig-border flex justify-between text-xs ig-muted">
           <span>기타자산 “관심 없다” 62.8%.</span>
-          <span className="font-mono">{handle || '@wealth.archive'}</span>
+          <span className="font-mono">{handle || '@the1percent.kr'}</span>
         </div>
       </>
     ),
@@ -470,7 +470,7 @@ const SLIDES: SlideItem[] = [
         </div>
         <div className="pt-3 border-t ig-border flex justify-between text-xs ig-muted">
           <span>AI 우려 1위는 ‘개인정보 유출(25.3%)’.</span>
-          <span className="font-mono">{handle || '@wealth.archive'}</span>
+          <span className="font-mono">{handle || '@the1percent.kr'}</span>
         </div>
       </>
     ),
@@ -511,7 +511,7 @@ const SLIDES: SlideItem[] = [
         </div>
         <div className="pt-3 border-t ig-border flex items-center justify-between text-xs">
           <span className="ig-muted">저장해두고 시장이 뜨거울 때 꺼내보기</span>
-          <span className="font-mono ig-accent">{handle || '@wealth.archive'}</span>
+          <span className="font-mono ig-accent">{handle || '@the1percent.kr'}</span>
         </div>
       </>
     ),
@@ -521,7 +521,7 @@ const SLIDES: SlideItem[] = [
 export default function CardNewsStudio() {
   const [idx, setIdx] = useState(0);
   const [theme, setTheme] = useState<ArtTheme>('noir');
-  const [handle, setHandle] = useState('@wealth.archive');
+  const [handle, setHandle] = useState('@the1percent.kr');
   const [copied, setCopied] = useState(false);
   const [downloading, setDownloading] = useState(false);
   const cardRef = useRef<HTMLDivElement>(null);
@@ -532,16 +532,13 @@ export default function CardNewsStudio() {
     if (!cardRef.current) return;
     try {
       setDownloading(true);
-      const dataUrl = await toPng(cardRef.current, {
-        pixelRatio: 3,
-        cacheBust: true,
-      });
+      const dataUrl = await toPng(cardRef.current, { pixelRatio: 3, cacheBust: true });
       const link = document.createElement('a');
-      link.download = `korea-wealth-2026-card-${slide.num}.png`;
+      link.download = `the1percent-2026-card-${slide.num}.png`;
       link.href = dataUrl;
       link.click();
     } catch {
-      alert('PNG 저장 중 브라우저 보안 제한이 발생했습니다. 캡처 도구를 이용해주세요.');
+      alert('PNG 저장 중 브라우저 제한이 발생했습니다.');
     } finally {
       setDownloading(false);
     }
@@ -558,23 +555,23 @@ export default function CardNewsStudio() {
   };
 
   return (
-    <div className="space-y-5">
-      {/* Studio Control Bar */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-card)] p-4">
+    <div className="space-y-6">
+      {/* Studio Darkroom Controls */}
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 luxury-panel rounded-2xl p-4">
         <div className="flex flex-wrap items-center gap-2 text-xs">
-          <span className="text-[var(--paper-muted)] font-semibold">아트 디렉션:</span>
+          <span className="text-[#9E988E] font-mono uppercase tracking-wider">ART DIRECTION</span>
           {([
-            ['noir', '매거진 누아르'],
-            ['paper', '에디토리얼 페이퍼'],
-            ['navy', '파이낸셜 네이비'],
+            ['noir', '누아르 골드'],
+            ['paper', '아이보리 페이퍼'],
+            ['navy', '미드나잇 네이비'],
           ] as const).map(([key, label]) => (
             <button
               key={key}
               onClick={() => setTheme(key)}
-              className={`px-3 py-1.5 rounded-lg border text-xs font-semibold cursor-pointer transition-colors ${
+              className={`px-3 py-1.5 rounded-full border text-xs font-semibold cursor-pointer transition-all ${
                 theme === key
-                  ? 'bg-[var(--paper-ink)] text-[var(--paper-bg)] border-[var(--paper-ink)]'
-                  : 'bg-[var(--paper-surface)] text-[var(--paper-muted)] border-[var(--paper-border)] hover:text-[var(--paper-ink)]'
+                  ? 'bg-[#DFB96E] text-[#070709] border-[#DFB96E]'
+                  : 'bg-white/[0.03] text-[#9E988E] border-[#DFB96E]/20 hover:text-[#F5F1E8]'
               }`}
             >
               {label}
@@ -583,40 +580,38 @@ export default function CardNewsStudio() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2 text-xs">
-          <label htmlFor="ig-handle" className="text-[var(--paper-muted)] font-medium">
-            내 계정명:
-          </label>
           <input
-            id="ig-handle"
             type="text"
             value={handle}
             onChange={(e) => setHandle(e.target.value)}
             placeholder="@your_account"
-            className="px-2.5 py-1.5 rounded-lg bg-[var(--paper-surface)] border border-[var(--paper-border)] text-xs font-mono w-36 focus:outline-none focus:border-[var(--paper-accent)]"
+            aria-label="인스타그램 계정명"
+            className="px-3 py-1.5 rounded-full bg-white/[0.04] border border-[#DFB96E]/25 text-xs font-mono text-[#F5F1E8] w-36 focus:outline-none focus:border-[#DFB96E]"
           />
           <button
             onClick={handleDownloadPng}
             disabled={downloading}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--paper-accent)] text-white text-xs font-semibold hover:opacity-90 cursor-pointer disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-[#DFB96E] to-[#B88A3E] text-[#070709] text-xs font-bold hover:brightness-110 cursor-pointer disabled:opacity-50"
           >
             <Download className="w-3.5 h-3.5" />
-            {downloading ? '저장 중...' : `현재 장 PNG 저장`}
+            {downloading ? '렌더링...' : '고해상도 PNG 저장'}
           </button>
         </div>
       </div>
 
       {/* Main Split */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Left: Artboard Preview */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
         <div className="lg:col-span-6 flex flex-col items-center space-y-4">
-          <div ref={cardRef} className={`ig-artboard art-${theme} shadow-xl p-6 sm:p-7`}>
-            {slide.render(handle)}
+          <div className="p-2 rounded-[20px] bg-gradient-to-b from-[#DFB96E]/30 via-[#DFB96E]/10 to-transparent shadow-[0_30px_90px_-20px_rgba(0,0,0,0.9)]">
+            <div ref={cardRef} className={`ig-artboard art-${theme} p-6 sm:p-7`}>
+              {slide.render(handle)}
+            </div>
           </div>
 
           <div className="w-full max-w-[420px] flex items-center justify-between gap-3">
             <button
               onClick={() => setIdx((i) => (i - 1 + SLIDES.length) % SLIDES.length)}
-              className="inline-flex items-center gap-1 px-3.5 py-2 rounded-lg bg-[var(--paper-card)] border border-[var(--paper-border)] text-xs font-semibold hover:opacity-80 cursor-pointer"
+              className="inline-flex items-center gap-1 px-4 py-2 rounded-full bg-white/[0.04] border border-[#DFB96E]/25 text-xs font-semibold hover:border-[#DFB96E] cursor-pointer"
             >
               <ChevronLeft className="w-4 h-4" /> 이전
             </button>
@@ -626,30 +621,29 @@ export default function CardNewsStudio() {
                   key={s.num}
                   onClick={() => setIdx(i)}
                   aria-label={`슬라이드 ${s.num}`}
-                  className={`h-2 rounded-full transition-all cursor-pointer ${
-                    i === idx ? 'w-5 bg-[var(--paper-accent)]' : 'w-2 bg-[var(--paper-border)]'
+                  className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                    i === idx ? 'w-6 bg-[#DFB96E]' : 'w-1.5 bg-white/20'
                   }`}
                 />
               ))}
             </div>
             <button
               onClick={() => setIdx((i) => (i + 1) % SLIDES.length)}
-              className="inline-flex items-center gap-1 px-3.5 py-2 rounded-lg bg-[var(--paper-ink)] text-[var(--paper-bg)] text-xs font-semibold hover:opacity-90 cursor-pointer"
+              className="inline-flex items-center gap-1 px-4 py-2 rounded-full bg-[#DFB96E] text-[#070709] text-xs font-bold hover:brightness-110 cursor-pointer"
             >
               다음 <ChevronRight className="w-4 h-4" />
             </button>
           </div>
 
-          {/* 10 Slide Selector */}
           <div className="w-full max-w-[420px] grid grid-cols-5 gap-1.5">
             {SLIDES.map((s, i) => (
               <button
                 key={s.num}
                 onClick={() => setIdx(i)}
-                className={`py-1.5 rounded-lg border text-xs font-mono cursor-pointer transition-colors ${
+                className={`py-1.5 rounded-lg border text-xs font-mono cursor-pointer transition-all ${
                   i === idx
-                    ? 'bg-[var(--paper-accent)] text-white border-[var(--paper-accent)] font-bold'
-                    : 'bg-[var(--paper-card)] text-[var(--paper-muted)] border-[var(--paper-border)] hover:text-[var(--paper-ink)]'
+                    ? 'bg-[#DFB96E] text-[#070709] border-[#DFB96E] font-bold'
+                    : 'bg-white/[0.03] text-[#9E988E] border-[#DFB96E]/15 hover:text-[#F5F1E8]'
                 }`}
               >
                 {s.num}
@@ -658,47 +652,45 @@ export default function CardNewsStudio() {
           </div>
         </div>
 
-        {/* Right: Editor Notes + Caption */}
-        <div className="lg:col-span-6 space-y-4">
-          <div className="rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-card)] p-5 space-y-3.5">
+        {/* Director Notes & Copy */}
+        <div className="lg:col-span-6 space-y-5">
+          <div className="luxury-panel rounded-2xl p-6 space-y-4">
             <div className="flex items-center justify-between text-xs">
-              <span className="inline-flex items-center gap-1 font-bold text-[var(--paper-accent)]">
+              <span className="inline-flex items-center gap-1.5 font-mono text-[#DFB96E] tracking-wider">
                 <Sparkles className="w-3.5 h-3.5" /> SLIDE {slide.num} / 10 · {slide.tag}
               </span>
-              <span className="px-2 py-0.5 rounded bg-[var(--paper-surface)] border border-[var(--paper-border)] text-[var(--paper-muted)]">
-                {slide.sourceRef}
-              </span>
+              <span className="text-[#9E988E]">{slide.sourceRef}</span>
             </div>
-            <h4 className="text-base font-bold">{slide.noteTitle}</h4>
-            <p className="text-xs sm:text-sm text-[var(--paper-muted)] leading-relaxed">{slide.rationale}</p>
+            <h4 className="font-editorial text-lg font-bold">{slide.noteTitle}</h4>
+            <p className="text-xs sm:text-sm text-[#B8B2A7] leading-relaxed">{slide.rationale}</p>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-[var(--paper-border)] text-xs">
-              <div className="p-3 rounded-xl bg-[var(--paper-surface)] space-y-1">
-                <div className="font-bold text-[var(--paper-danger)]">✕ 전형적인 AI 요약</div>
-                <p className="text-[var(--paper-muted)] leading-relaxed">{slide.aiBad}</p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 border-t border-[#DFB96E]/15 text-xs">
+              <div className="p-3.5 rounded-xl bg-white/[0.03] border border-[#E5484D]/25 space-y-1">
+                <div className="font-bold text-[#F07167]">✕ 전형적인 AI 요약</div>
+                <p className="text-[#9E988E] leading-relaxed">{slide.aiBad}</p>
               </div>
-              <div className="p-3 rounded-xl bg-[var(--paper-surface)] space-y-1">
-                <div className="font-bold text-[var(--paper-success)]">✓ 에디터의 손길</div>
-                <p className="text-[var(--paper-muted)] leading-relaxed">{slide.proGood}</p>
+              <div className="p-3.5 rounded-xl bg-white/[0.03] border border-[#DFB96E]/30 space-y-1">
+                <div className="font-bold text-[#DFB96E]">✓ 에디터의 손길</div>
+                <p className="text-[#D8D3C8] leading-relaxed">{slide.proGood}</p>
               </div>
             </div>
           </div>
 
-          <div className="rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-card)] p-5 space-y-3">
+          <div className="luxury-panel rounded-2xl p-6 space-y-3">
             <div className="flex items-center justify-between gap-2">
               <div>
-                <h4 className="text-sm font-bold">인스타그램 본문 캡션 (복사해서 바로 사용)</h4>
-                <p className="text-xs text-[var(--paper-muted)]">저장·댓글을 유도하는 담백한 매거진 톤</p>
+                <h4 className="text-sm font-bold text-[#F5F1E8]">인스타그램 본문 캡션</h4>
+                <p className="text-xs text-[#9E988E]">저장·댓글을 끌어내는 매거진 에디토리얼 톤</p>
               </div>
               <button
                 onClick={handleCopyCaption}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--paper-surface)] border border-[var(--paper-border)] text-xs font-semibold hover:opacity-80 cursor-pointer shrink-0"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/[0.05] border border-[#DFB96E]/30 text-xs font-semibold hover:border-[#DFB96E] cursor-pointer shrink-0"
               >
-                {copied ? <Check className="w-3.5 h-3.5 text-[var(--paper-success)]" /> : <Copy className="w-3.5 h-3.5" />}
-                {copied ? '복사됨' : '캡션 복사'}
+                {copied ? <Check className="w-3.5 h-3.5 text-[#34D399]" /> : <Copy className="w-3.5 h-3.5 text-[#DFB96E]" />}
+                {copied ? '복사 완료' : '캡션 복사'}
               </button>
             </div>
-            <pre className="text-xs leading-relaxed whitespace-pre-wrap font-sans text-[var(--paper-muted)] bg-[var(--paper-surface)] border border-[var(--paper-border)] rounded-xl p-3.5 max-h-56 overflow-y-auto">
+            <pre className="text-xs leading-relaxed whitespace-pre-wrap font-sans text-[#B8B2A7] bg-black/40 border border-[#DFB96E]/15 rounded-xl p-4 max-h-56 overflow-y-auto">
               {IG_CAPTION_TEXT}
             </pre>
           </div>

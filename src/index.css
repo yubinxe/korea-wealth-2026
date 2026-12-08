@@ -1,107 +1,190 @@
 @import "tailwindcss";
 
 :root {
-  --paper-bg: #FAF8F3;
-  --paper-surface: #F2EEE5;
-  --paper-card: #FFFFFF;
-  --paper-ink: #161513;
-  --paper-muted: #5C574F;
-  --paper-border: #E5DFD3;
-  --paper-accent: #B45309;
-  --paper-accent-soft: rgba(180, 83, 9, 0.09);
-  --paper-danger: #BE123C;
-  --paper-success: #047857;
-}
-
-.dark {
-  --paper-bg: #0E1013;
-  --paper-surface: #16191F;
-  --paper-card: #1B1F27;
-  --paper-ink: #F3F0E8;
-  --paper-muted: #9CA3AF;
-  --paper-border: #2A2F3B;
-  --paper-accent: #E2B857;
-  --paper-accent-soft: rgba(226, 184, 87, 0.14);
-  --paper-danger: #F07167;
-  --paper-success: #34D399;
+  --obsidian: #070709;
+  --obsidian-soft: #101014;
+  --obsidian-glass: rgba(17, 16, 20, 0.72);
+  --ivory: #F5F1E8;
+  --ivory-muted: #9E988E;
+  --gold-light: #FBF2D5;
+  --gold: #DFB96E;
+  --gold-deep: #A67C37;
+  --gold-line: rgba(223, 185, 110, 0.22);
+  --crimson: #E5484D;
+  --emerald: #34D399;
 }
 
 html {
   scroll-behavior: smooth;
-  font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
-  background-color: var(--paper-bg);
-  color: var(--paper-ink);
+  font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  background-color: var(--obsidian);
+  color: var(--ivory);
+  overflow-x: hidden;
 }
 
 body {
   margin: 0;
-  background-color: var(--paper-bg);
-  color: var(--paper-ink);
-  transition: background-color 0.25s ease, color 0.25s ease;
+  background-color: var(--obsidian);
+  color: var(--ivory);
+  overflow-x: hidden;
 }
 
 .font-editorial {
   font-family: "Noto Serif KR", Georgia, serif;
 }
 
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+.font-display {
+  font-family: "Cormorant Garamond", "Noto Serif KR", Georgia, serif;
 }
 
-/* Instagram Card Artboards (isolated editorial palettes) */
+/* Liquid Gold Foil Shimmer Text */
+.text-gold-foil {
+  background: linear-gradient(
+    120deg,
+    #FBF2D5 0%,
+    #DFB96E 28%,
+    #A67C37 52%,
+    #F7E5B4 76%,
+    #DFB96E 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldShimmer 7s linear infinite;
+}
+
+@keyframes goldShimmer {
+  0% { background-position: 0% center; }
+  100% { background-position: 220% center; }
+}
+
+/* Luxury Metallic Black Card Sheen */
+.black-card-sheen {
+  background: radial-gradient(circle at 20% 15%, rgba(251, 242, 213, 0.16), transparent 45%),
+              linear-gradient(135deg, #161518 0%, #09090B 48%, #1A1712 100%);
+  border: 1px solid rgba(223, 185, 110, 0.35);
+  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(251, 242, 213, 0.25);
+}
+
+.gold-card-sheen {
+  background: radial-gradient(circle at 80% 15%, rgba(255, 250, 235, 0.35), transparent 45%),
+              linear-gradient(135deg, #8B6528 0%, #DFB96E 45%, #7C5821 100%);
+  border: 1px solid rgba(251, 242, 213, 0.65);
+  box-shadow: 0 30px 80px -20px rgba(223, 185, 110, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+/* Subtle Film Grain Overlay */
+.film-grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Marquee Animation */
+@keyframes marqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 34s linear infinite;
+}
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Obsidian Glass Panel */
+.luxury-panel {
+  background: linear-gradient(180deg, rgba(22, 21, 26, 0.82) 0%, rgba(12, 12, 15, 0.88) 100%);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(223, 185, 110, 0.16);
+}
+
+.luxury-hairline {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(223, 185, 110, 0.45) 50%, transparent 100%);
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Custom Gold Range Slider */
+input[type='range'].gold-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  background: rgba(223, 185, 110, 0.2);
+  border-radius: 999px;
+  outline: none;
+}
+input[type='range'].gold-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FBF2D5, #C89B4B);
+  border: 2px solid #070709;
+  box-shadow: 0 0 14px rgba(223, 185, 110, 0.75);
+  cursor: pointer;
+}
+
+/* Instagram Card Artboards (isolated high-craft palettes) */
 .ig-artboard {
   aspect-ratio: 4 / 5;
   width: 100%;
   max-width: 420px;
   position: relative;
   overflow: hidden;
-  border-radius: 16px;
+  border-radius: 14px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
 }
 
 .art-noir {
-  background: #121316;
-  color: #F4F2EC;
-  border: 1px solid #2A2C33;
-  --ig-muted: #A1A1AA;
-  --ig-accent: #E2B857;
-  --ig-accent-soft: rgba(226, 184, 87, 0.14);
-  --ig-surface: #1C1E24;
-  --ig-border: #2C2F38;
+  background: radial-gradient(circle at 85% 12%, rgba(223, 185, 110, 0.18), transparent 45%), #0D0D10;
+  color: #F5F1E8;
+  border: 1px solid rgba(223, 185, 110, 0.35);
+  --ig-muted: #A19B90;
+  --ig-accent: #E2BE74;
+  --ig-accent-soft: rgba(226, 190, 116, 0.15);
+  --ig-surface: rgba(255, 255, 255, 0.045);
+  --ig-border: rgba(226, 190, 116, 0.22);
   --ig-danger: #F07167;
-  --ig-bar-bg: #272A33;
+  --ig-bar-bg: rgba(255, 255, 255, 0.1);
 }
 
 .art-paper {
-  background: #F7F4EC;
-  color: #18181B;
-  border: 1px solid #DDD6C5;
-  --ig-muted: #57534E;
-  --ig-accent: #B45309;
-  --ig-accent-soft: rgba(180, 83, 9, 0.10);
-  --ig-surface: #EFEADF;
-  --ig-border: #DDD6C5;
+  background: radial-gradient(circle at 90% 10%, rgba(180, 120, 40, 0.12), transparent 45%), #F7F3E9;
+  color: #161513;
+  border: 1px solid #D8CEBC;
+  --ig-muted: #5C564C;
+  --ig-accent: #A16207;
+  --ig-accent-soft: rgba(161, 98, 7, 0.10);
+  --ig-surface: rgba(22, 21, 19, 0.045);
+  --ig-border: rgba(22, 21, 19, 0.14);
   --ig-danger: #BE123C;
-  --ig-bar-bg: #E2DACB;
+  --ig-bar-bg: rgba(22, 21, 19, 0.12);
 }
 
 .art-navy {
-  background: #0F1D2E;
+  background: radial-gradient(circle at 85% 15%, rgba(56, 189, 248, 0.18), transparent 45%), #0A1626;
   color: #F8FAFC;
-  border: 1px solid #213650;
+  border: 1px solid rgba(56, 189, 248, 0.28);
   --ig-muted: #94A3B8;
-  --ig-accent: #38BDF8;
-  --ig-accent-soft: rgba(56, 189, 248, 0.14);
-  --ig-surface: #16283E;
-  --ig-border: #253E5C;
+  --ig-accent: #7DD3FC;
+  --ig-accent-soft: rgba(125, 211, 252, 0.14);
+  --ig-surface: rgba(255, 255, 255, 0.05);
+  --ig-border: rgba(125, 211, 252, 0.2);
   --ig-danger: #FB7185;
-  --ig-bar-bg: #1E3550;
+  --ig-bar-bg: rgba(255, 255, 255, 0.12);
 }
 
 .ig-muted { color: var(--ig-muted); }

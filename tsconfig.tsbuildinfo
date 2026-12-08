@@ -1,1 +1,1 @@
-{"root":["./src/app.tsx","./src/main.tsx","./src/components/cardnewsstudio.tsx","./src/components/moneymovechart.tsx","./src/components/wealthbenchmark.tsx","./src/data/wealthdata.ts"],"version":"5.9.3"}
+{"root":["./src/app.tsx","./src/main.tsx","./src/components/cardnewsstudio.tsx","./src/components/goldparticles.tsx","./src/components/moneymovechart.tsx","./src/components/spotlightcard.tsx","./src/components/wealthbenchmark.tsx","./src/data/wealthdata.ts"],"version":"5.9.3"}

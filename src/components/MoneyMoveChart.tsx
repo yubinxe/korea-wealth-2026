@@ -2,134 +2,170 @@ import { useState } from 'react';
 import { KOSPI_MONEY_MOVE } from '../data/wealthData';
 
 export default function MoneyMoveChart() {
-  const [activeIdx, setActiveIdx] = useState<number>(3); // Default to 26.2Q (the jaw-dropping climax!)
+  const [activeIdx, setActiveIdx] = useState<number>(3);
   const active = KOSPI_MONEY_MOVE[activeIdx];
 
-  // SVG coordinates for KOSPI path (max 9000)
   const points = KOSPI_MONEY_MOVE.map((d, i) => {
-    const x = 60 + i * 135;
-    const y = 195 - (d.kospiEnd / 9000) * 165;
+    const x = 65 + i * 145;
+    const y = 205 - (d.kospiEnd / 9000) * 165;
     return { x, y, ...d };
   });
 
   const polyline = points.map((p) => `${p.x},${p.y}`).join(' ');
-  const areaPath = `M ${points[0].x},195 ` + points.map((p) => `L ${p.x},${p.y}`).join(' ') + ` L ${points[points.length - 1].x},195 Z`;
+  const areaPath =
+    `M ${points[0].x},205 ` +
+    points.map((p) => `L ${p.x},${p.y}`).join(' ') +
+    ` L ${points[points.length - 1].x},205 Z`;
 
   return (
-    <div className="rounded-2xl border border-[var(--paper-border)] bg-[var(--paper-card)] p-5 sm:p-6 space-y-5">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+    <div className="luxury-panel rounded-3xl p-5 sm:p-8 space-y-6 relative overflow-hidden">
+      <div className="pointer-events-none absolute -top-20 left-1/2 -translate-x-1/2 w-[520px] h-40 bg-[#DFB96E]/10 blur-3xl" />
+
+      <div className="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-3">
         <div>
-          <div className="text-xs font-semibold uppercase tracking-wider text-[var(--paper-accent)]">
-            TIMELINE · KOSPI VS SMART MONEY
+          <div className="text-xs font-mono tracking-[0.22em] uppercase text-[#DFB96E]">
+            CINEMA TIMELINE · KOSPI VS SMART MONEY
           </div>
-          <h3 className="text-base sm:text-lg font-bold mt-0.5">
-            코스피 3,071 → 8,476 → 5,731 광풍 속, 부자들의 분기별 자금 이동
+          <h3 className="font-editorial text-xl sm:text-2xl font-bold mt-1">
+            코스피 <span className="text-gold-foil">3,071 → 8,476</span> 불기둥, 그리고 직후 급락
           </h3>
         </div>
-        <div className="text-xs text-[var(--paper-muted)]">분기를 클릭해 세부 움직임을 확인하세요</div>
+        <div className="flex flex-wrap gap-1.5">
+          {KOSPI_MONEY_MOVE.map((q, i) => (
+            <button
+              key={q.quarter}
+              onClick={() => setActiveIdx(i)}
+              className={`px-3 py-1.5 rounded-full text-xs font-mono transition-all cursor-pointer border ${
+                i === activeIdx
+                  ? 'bg-[#DFB96E] text-[#070709] border-[#DFB96E] font-bold shadow-[0_0_20px_rgba(223,185,110,0.45)]'
+                  : 'bg-white/[0.04] text-[#9E988E] border-[#DFB96E]/20 hover:text-[#F5F1E8]'
+              }`}
+            >
+              {q.quarter}
+            </button>
+          ))}
+        </div>
       </div>
 
-      {/* Interactive SVG Chart */}
-      <div className="w-full overflow-x-auto">
-        <svg viewBox="0 0 660 235" className="w-full min-w-[520px] h-auto" role="img" aria-label="코스피 지수와 부자 투자금 확대 축소 추이">
+      {/* Glowing Cinema SVG */}
+      <div className="w-full overflow-x-auto relative z-10">
+        <svg viewBox="0 0 700 250" className="w-full min-w-[540px] h-auto" role="img" aria-label="코스피 지수와 부자 자금 이동">
           <defs>
-            <linearGradient id="kospiGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="var(--paper-accent)" stopOpacity="0.24" />
-              <stop offset="100%" stopColor="var(--paper-accent)" stopOpacity="0.01" />
+            <linearGradient id="goldArea" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#DFB96E" stopOpacity="0.32" />
+              <stop offset="100%" stopColor="#DFB96E" stopOpacity="0.0" />
             </linearGradient>
+            <linearGradient id="goldStroke" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stopColor="#A67C37" />
+              <stop offset="55%" stopColor="#FBF2D5" />
+              <stop offset="80%" stopColor="#DFB96E" />
+              <stop offset="100%" stopColor="#E5484D" />
+            </linearGradient>
+            <filter id="goldGlow" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="3.5" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
           </defs>
 
-          {/* Horizontal Grid Lines */}
           {[3000, 6000, 9000].map((val) => {
-            const y = 195 - (val / 9000) * 165;
+            const y = 205 - (val / 9000) * 165;
             return (
               <g key={val}>
-                <line x1="40" y1={y} x2="640" y2={y} stroke="var(--paper-border)" strokeDasharray="3 4" />
-                <text x="34" y={y + 4} textAnchor="end" fontSize="11" fill="var(--paper-muted)">
+                <line x1="42" y1={y} x2="675" y2={y} stroke="rgba(223,185,110,0.12)" strokeDasharray="2 6" />
+                <text x="36" y={y + 4} textAnchor="end" fontSize="11" fill="#8C867C" fontFamily="monospace">
                   {val.toLocaleString()}
                 </text>
               </g>
             );
           })}
 
-          {/* Area & Line */}
-          <path d={areaPath} fill="url(#kospiGrad)" />
-          <polyline fill="none" stroke="var(--paper-accent)" strokeWidth="2.8" points={polyline} />
+          <path d={areaPath} fill="url(#goldArea)" />
+          <polyline
+            fill="none"
+            stroke="url(#goldStroke)"
+            strokeWidth="3.2"
+            filter="url(#goldGlow)"
+            points={polyline}
+          />
 
-          {/* Bars for Expand / Shrink + Interactive Nodes */}
           {points.map((p, idx) => {
             const isActive = idx === activeIdx;
+            const isPeak = idx === 3;
+            const isCrash = idx === 4;
             const expandH = (p.stockExpand / 55) * 95;
             const shrinkH = (p.stockShrink / 55) * 95;
 
             return (
               <g key={p.quarter} onClick={() => setActiveIdx(idx)} className="cursor-pointer">
-                {/* Subtle active column highlight */}
                 {isActive && (
                   <rect
-                    x={p.x - 42}
+                    x={p.x - 46}
                     y={14}
-                    width={84}
-                    height={208}
-                    rx={10}
-                    fill="var(--paper-accent-soft)"
+                    width={92}
+                    height={220}
+                    rx={14}
+                    fill="rgba(223,185,110,0.08)"
+                    stroke="rgba(223,185,110,0.28)"
                   />
                 )}
 
-                {/* Stock Expand / Shrink Bars */}
                 {p.stockExpand > 0 && (
                   <>
                     <rect
                       x={p.x - 16}
-                      y={195 - expandH}
+                      y={205 - expandH}
                       width={14}
                       height={expandH}
                       rx={3}
-                      fill="var(--paper-accent)"
-                      opacity={isActive ? 0.95 : 0.45}
+                      fill="#DFB96E"
+                      opacity={isActive ? 0.95 : 0.35}
                     />
                     <rect
                       x={p.x + 2}
-                      y={195 - shrinkH}
+                      y={205 - shrinkH}
                       width={14}
                       height={shrinkH}
                       rx={3}
-                      fill="var(--paper-danger)"
-                      opacity={isActive ? 0.95 : 0.45}
+                      fill="#E5484D"
+                      opacity={isActive ? 0.95 : 0.35}
                     />
                   </>
                 )}
 
-                {/* KOSPI Dot */}
+                {isPeak && (
+                  <circle cx={p.x} cy={p.y} r="14" fill="rgba(223,185,110,0.22)" />
+                )}
+
                 <circle
                   cx={p.x}
                   cy={p.y}
                   r={isActive ? 6.5 : 4.5}
-                  fill="var(--paper-card)"
-                  stroke={idx === 4 ? 'var(--paper-danger)' : 'var(--paper-accent)'}
-                  strokeWidth={isActive ? 3 : 2.5}
+                  fill="#070709"
+                  stroke={isCrash ? '#E5484D' : '#FBF2D5'}
+                  strokeWidth={isActive ? 3 : 2.2}
                 />
 
-                {/* KOSPI Label */}
                 <text
                   x={p.x}
-                  y={p.y - 12}
+                  y={p.y - 14}
                   textAnchor="middle"
-                  fontSize="12"
-                  fontWeight={isActive ? '700' : '600'}
-                  fill={idx === 4 ? 'var(--paper-danger)' : 'var(--paper-ink)'}
+                  fontSize="13"
+                  fontWeight={isActive || isPeak ? '700' : '500'}
+                  fill={isCrash ? '#F07167' : isPeak ? '#FBF2D5' : '#D5CFC3'}
                 >
                   {p.kospiEnd.toLocaleString()}p
                 </text>
 
-                {/* Quarter X-axis Label */}
                 <text
                   x={p.x}
-                  y={216}
+                  y={227}
                   textAnchor="middle"
                   fontSize="12"
                   fontWeight={isActive ? '700' : '500'}
-                  fill={isActive ? 'var(--paper-ink)' : 'var(--paper-muted)'}
+                  fill={isActive ? '#FBF2D5' : '#8C867C'}
                 >
                   {p.quarter}
                 </text>
@@ -139,32 +175,39 @@ export default function MoneyMoveChart() {
         </svg>
       </div>
 
-      {/* Legend & Selected Quarter Detail */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pt-3 border-t border-[var(--paper-border)]">
-        <div className="flex flex-wrap items-center gap-4 text-xs text-[var(--paper-muted)]">
+      {/* Dramatic Bottom Scrubber Readout */}
+      <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-4 items-center pt-4 border-t border-[#DFB96E]/15">
+        <div className="md:col-span-5 flex flex-wrap gap-4 text-xs text-[#9E988E]">
           <span className="inline-flex items-center gap-1.5">
-            <span className="w-3 h-0.5 bg-[var(--paper-accent)] inline-block" /> 코스피 분기말 지수
+            <span className="w-3 h-0.5 bg-[#DFB96E] inline-block" /> 코스피 분기말
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-sm bg-[var(--paper-accent)] inline-block" /> 주식 투자금 확대 시기 응답(%)
+            <span className="w-2.5 h-2.5 rounded-sm bg-[#DFB96E] inline-block" /> 주식 확대(%)
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-sm bg-[var(--paper-danger)] inline-block" /> 주식 투자금 축소 시기 응답(%)
+            <span className="w-2.5 h-2.5 rounded-sm bg-[#E5484D] inline-block" /> 주식 축소(%)
           </span>
         </div>
 
-        <div className="rounded-xl bg-[var(--paper-surface)] border border-[var(--paper-border)] px-4 py-2.5 text-xs space-y-0.5">
-          <div className="font-bold text-[var(--paper-ink)]">
-            [{active.quarter}] {active.note}
+        <div className="md:col-span-7 rounded-2xl bg-white/[0.04] border border-[#DFB96E]/25 px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <div className="text-xs font-mono text-[#DFB96E]">{active.quarter} SCENE</div>
+            <div className="text-sm font-bold text-[#F5F1E8] mt-0.5">{active.note}</div>
           </div>
           {active.stockExpand > 0 ? (
-            <div className="text-[var(--paper-muted)]">
-              주식 확대 <strong className="text-[var(--paper-accent)]">{active.stockExpand}%</strong> vs 주식 축소{' '}
-              <strong className="text-[var(--paper-danger)]">{active.stockShrink}%</strong> (전체 자산 확대 {active.expand}% · 축소 {active.shrink}%)
+            <div className="flex items-center gap-4 text-xs shrink-0">
+              <div>
+                <div className="text-[#9E988E]">주식 확대</div>
+                <div className="font-display text-xl font-bold text-[#DFB96E]">{active.stockExpand}%</div>
+              </div>
+              <div>
+                <div className="text-[#9E988E]">주식 축소</div>
+                <div className="font-display text-xl font-bold text-[#F07167]">{active.stockShrink}%</div>
+              </div>
             </div>
           ) : (
-            <div className="text-[var(--paper-muted)]">
-              예탁금 139.7조(6/4) → 90.2조(10월말) 급감 · 5대 은행 정기예금 1,030조 돌파
+            <div className="text-xs text-[#F07167] font-semibold shrink-0">
+              예탁금 139.7조 → 90.2조 · 정기예금 1,030조
             </div>
           )}
         </div>
