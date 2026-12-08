@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+:root {
+  --paper-bg: #FAF8F3;
+  --paper-surface: #F2EEE5;
+  --paper-card: #FFFFFF;
+  --paper-ink: #161513;
+  --paper-muted: #5C574F;
+  --paper-border: #E5DFD3;
+  --paper-accent: #B45309;
+  --paper-accent-soft: rgba(180, 83, 9, 0.09);
+  --paper-danger: #BE123C;
+  --paper-success: #047857;
+}
+
+.dark {
+  --paper-bg: #0E1013;
+  --paper-surface: #16191F;
+  --paper-card: #1B1F27;
+  --paper-ink: #F3F0E8;
+  --paper-muted: #9CA3AF;
+  --paper-border: #2A2F3B;
+  --paper-accent: #E2B857;
+  --paper-accent-soft: rgba(226, 184, 87, 0.14);
+  --paper-danger: #F07167;
+  --paper-success: #34D399;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  background-color: var(--paper-bg);
+  color: var(--paper-ink);
+}
+
+body {
+  margin: 0;
+  background-color: var(--paper-bg);
+  color: var(--paper-ink);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.font-editorial {
+  font-family: "Noto Serif KR", Georgia, serif;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Instagram Card Artboards (isolated editorial palettes) */
+.ig-artboard {
+  aspect-ratio: 4 / 5;
+  width: 100%;
+  max-width: 420px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.art-noir {
+  background: #121316;
+  color: #F4F2EC;
+  border: 1px solid #2A2C33;
+  --ig-muted: #A1A1AA;
+  --ig-accent: #E2B857;
+  --ig-accent-soft: rgba(226, 184, 87, 0.14);
+  --ig-surface: #1C1E24;
+  --ig-border: #2C2F38;
+  --ig-danger: #F07167;
+  --ig-bar-bg: #272A33;
+}
+
+.art-paper {
+  background: #F7F4EC;
+  color: #18181B;
+  border: 1px solid #DDD6C5;
+  --ig-muted: #57534E;
+  --ig-accent: #B45309;
+  --ig-accent-soft: rgba(180, 83, 9, 0.10);
+  --ig-surface: #EFEADF;
+  --ig-border: #DDD6C5;
+  --ig-danger: #BE123C;
+  --ig-bar-bg: #E2DACB;
+}
+
+.art-navy {
+  background: #0F1D2E;
+  color: #F8FAFC;
+  border: 1px solid #213650;
+  --ig-muted: #94A3B8;
+  --ig-accent: #38BDF8;
+  --ig-accent-soft: rgba(56, 189, 248, 0.14);
+  --ig-surface: #16283E;
+  --ig-border: #253E5C;
+  --ig-danger: #FB7185;
+  --ig-bar-bg: #1E3550;
+}
+
+.ig-muted { color: var(--ig-muted); }
+.ig-accent { color: var(--ig-accent); }
+.ig-accent-bg { background: var(--ig-accent); }
+.ig-accent-soft { background: var(--ig-accent-soft); }
+.ig-surface { background: var(--ig-surface); border: 1px solid var(--ig-border); }
+.ig-border { border-color: var(--ig-border); }
+.ig-danger { color: var(--ig-danger); }
+.ig-bar-bg { background: var(--ig-bar-bg); }
